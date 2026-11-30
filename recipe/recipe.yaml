@@ -17,6 +17,11 @@ build:
   # The tarball bundles only a win32-x64 native addon
   skip:
     - target_platform == "win-arm64"
+  # The npm tarball ships prebuilt native addons (e.g. @napi-rs/lzma-*)
+  # for every platform. They are, self-contained and don't link 
+  # against anything in the conda prefix, so there is nothing to relocate.
+  dynamic_linking:
+    binary_relocation: false
 
 requirements:
   build:
